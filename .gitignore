@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# Env Files
+.env 
+# Ignore chroma db files
+chroma_db_local
+chroma_db_tavily
