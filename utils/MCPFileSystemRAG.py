@@ -62,6 +62,8 @@ class MCPFileSystemRAG:
             persist_directory: Directory to persist vector store
         """
         self.base_directory = Path(base_directory)
+        print(f"Directory exists: {self.base_directory.exists()}")
+
         self.embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
         self.llm = ChatOpenAI(
             model="gpt-4",
@@ -223,8 +225,8 @@ class MCPFileSystemRAG:
             List of relevant document chunks with metadata
         """
         if not self.vectorstore:
-            print("No documents indexed. Please index documents first.")
-            return []
+            print("No documents indexed. Indexing documents ...")
+            self.index_directory(recursive=True)
         
         results = self.vectorstore.similarity_search_with_score(query, k=k)
         
@@ -255,10 +257,8 @@ class MCPFileSystemRAG:
             Dictionary with answer and sources
         """
         if not self.vectorstore:
-            return {
-                "answer": "No documents indexed. Please index documents first.",
-                "sources": []
-            }
+            print("No documents indexed. Indexing documents ...")
+            self.index_directory(recursive=True)
         
         # Create custom prompt
         prompt_template = """You are a helpful assistant with access to the user's local documents. 
@@ -288,7 +288,7 @@ Answer with file references:"""
         )
         
         # Get answer
-        result = qa_chain({"query": question})
+        result = qa_chain.invoke({"query": question})
         
         # Extract sources
         sources = []

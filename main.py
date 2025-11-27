@@ -14,19 +14,19 @@ def main():
     agent = ResearchAgent(
         tavily_api_key=TAVILY_API_KEY,
         openai_api_key=OPENAI_API_KEY,
-        local_docs_dir="./my_documents"
+        local_docs_dir="/Users/chaitanya/Development/AI/personal-research-assistant-with-document-generation/my_documents"
     )
     
     # Example questions that would be routed differently
     questions = [
         # Should route to WEB
-        "What are the latest developments in artificial intelligence?",
+        # "What are the latest developments in machine learning ? Search web and the local files",
         
         # Should route to LOCAL
         "Summarize the main points from my project notes",
         
         # Should route to BOTH
-        "Compare my research findings with current industry trends in RAG systems"
+        # "Compare my research findings with current industry trends in RAG systems"
     ]
     
     # Research each question

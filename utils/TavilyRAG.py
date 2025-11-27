@@ -198,7 +198,7 @@ Answer with citations:"""
         )
         
         # Get answer
-        result = qa_chain({"query": question})
+        result = qa_chain.invoke({"query": question})
         
         # Extract sources
         sources = []
